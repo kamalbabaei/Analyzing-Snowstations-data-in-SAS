@@ -1,0 +1,101 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          /* sample rows with the columns the script reads, standing in for the sas7bdat on the author's desktop */
+3          libname tmp1 "%sysfunc(pathname(work))";
+NOTE: Libref TMP1 refers to the same physical library as WORK.
+NOTE: Libref TMP1 was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_bf578c590c17491baba6da914d9df0c2/work/178a3272-31cc-47a6-8c54-f94e493cbc53
+4          data tmp1.snowstationsdata;
+5            length STATIONID $8 STATIONNAME $30 REGION $20;
+6            input STATIONID $ STATIONNAME & $30. REGION & $20. YEAR YEARRECORDBEGAN YEARRECORDENDS ELEVATIONINFEET LATITUDE LONGITUDE MaxSWEinches;
+7            datalines;
+18         ;
+19         run;
+
+NOTE: The data set TMP1.SNOWSTATIONSDATA has 10 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+20
+21         data dummyset;
+22         input null;
+23         cards;
+24         ;
+25         run;
+
+NOTE: The data set WORK.DUMMYSET has 0 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+26
+27         %macro header;
+28         %let fullname = Kamal BabaeiSonbolabadi;
+29         %let firstname = %scan(&fullname, 1);
+30         %let lastname = %scan(&fullname, 2);
+31         title1 "This Assignment was Completed by &firstname &lastname on &sysday, &sysdate at &systime";
+32         run;
+33         options nonumber nodate;
+34         run;
+35         proc print data = dummyset noobs;
+36         run;
+37         %mend;
+38         %header
+39         proc sql;
+NOTE: No observations in data set WORK.DUMMYSET.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+40         create table Lines as
+41         select count(year) as Lines from tmp1.snowstationsdata;
+NOTE: Table WORK.LINES created, with 1 rows and 1 columns.
+42         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+43         title2 ' ';
+44         title3 'The Number of Lines Contained in the File';
+45         proc print data = Lines noobs;
+46            run;
+
+NOTE: There were 1 observations read from the data set WORK.LINES.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+47         proc contents data = tmp1.snowstationsdata;
+48         run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+49         proc sql;
+50         create table stats as
+51         select count(distinct STATIONID) as Stations
+52         from tmp1.snowstationsdata;
+NOTE: Table WORK.STATS created, with 1 rows and 1 columns.
+53         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+54         title4 "The Number of Different Snow Stations";
+55         proc print data = stats noobs;
+
+NOTE: There were 1 observations read from the data set WORK.STATS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

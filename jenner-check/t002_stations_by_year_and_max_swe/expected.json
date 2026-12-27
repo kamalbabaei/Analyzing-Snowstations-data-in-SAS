@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-27T06:15:14.686941Z",
+  "_captured_run_id": "r_980523ac69204c0fb250dad609d0e088",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Table WORK.AYEARS created, with 9 rows and 2 columns.",
+    "NOTE: There were 9 observations read from the data set WORK.AYEARS.",
+    "NOTE: Table WORK.MAXSWE created, with 4 rows and 2 columns.",
+    "NOTE: There were 4 observations read from the data set WORK.MAXSWE."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

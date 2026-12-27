@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-27T06:15:14.686562Z",
+  "_captured_run_id": "r_bf578c590c17491baba6da914d9df0c2",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Table WORK.LINES created, with 1 rows and 1 columns.",
+    "NOTE: There were 1 observations read from the data set WORK.LINES.",
+    "NOTE: Table WORK.STATS created, with 1 rows and 1 columns.",
+    "NOTE: There were 1 observations read from the data set WORK.STATS."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

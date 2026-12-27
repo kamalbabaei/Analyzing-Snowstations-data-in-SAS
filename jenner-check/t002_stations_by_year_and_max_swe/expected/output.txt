@@ -1,0 +1,35 @@
+                                                   The Jenner System               06:15 Sunday, December 27, 2026     1
+
+
+
+
+                                    Number Stations With Measurements Sorted by Year
+
+                                                    YEAR    Stations
+
+                                                    1960        1
+                                                    1961        1
+                                                    1963        1
+                                                    1964        1
+                                                    1965        1
+                                                    1966        1
+                                                    1970        2
+                                                    1971        1
+                                                    1972        1
+
+                                                   The Jenner System               06:15 Sunday, December 27, 2026     2
+
+
+
+
+                                    Number Stations With Measurements Sorted by Year
+                                         The Highest SWE in Inches per Station
+
+                                                                  Max_
+                                                  STATIONNAME      SWE
+
+                                                  ADIN MOUTAIN    15.1
+                                                  BLUE LAKES      52.7
+                                                  CAYUSE FLAT     36.9
+                                                  MT ROSE         44.0
+

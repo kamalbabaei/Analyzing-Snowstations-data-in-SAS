@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_counts_and_stations",
+  "source_file": "SAS Code.sas",
+  "source_blob_sha": "b2e6d7dbbdc3c741cad543fe166951933d3cf692",
+  "source_commit": "de00cc010c5f5ad8f6afc5dacab0fa79ce050185",
+  "notes": "SAS Code.sas lines 1-35: header macro, row count, PROC CONTENTS, distinct station count. Rows 1-35 of the script; path to the sas7bdat rewritten to tmp1.snowstationsdata, which the autoexec fills with 10 sample rows."
+}

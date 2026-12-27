@@ -1,0 +1,69 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          /* sample rows with the columns the script reads, standing in for the sas7bdat on the author's desktop */
+3          libname tmp1 "%sysfunc(pathname(work))";
+NOTE: Libref TMP1 refers to the same physical library as WORK.
+NOTE: Libref TMP1 was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_c18e321e702445c686347fb6dbf1e00d/work/790a768e-d80f-4ad4-98f8-82572d097cbd
+4          data tmp1.snowstationsdata;
+5            length STATIONID $8 STATIONNAME $30 REGION $20;
+6            input STATIONID $ STATIONNAME & $30. REGION & $20. YEAR YEARRECORDBEGAN YEARRECORDENDS ELEVATIONINFEET LATITUDE LONGITUDE MaxSWEinches;
+7            datalines;
+18         ;
+19         run;
+
+NOTE: The data set TMP1.SNOWSTATIONSDATA has 10 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+20
+21         proc sql;
+22         create table rstations as
+23         select distinct REGION, count(distinct STATIONNAME) as Stations_Per_Region
+24         from tmp1.snowstationsdata
+25         group by REGION;
+NOTE: Table WORK.RSTATIONS created, with 3 rows and 2 columns.
+26         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+27         title9 "Number of Stations per Region";
+28         proc print data = rstations noobs;
+29         run;
+
+NOTE: There were 3 observations read from the data set WORK.RSTATIONS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+30         proc sql;
+31         create table recent as
+32         select STATIONID as STATION_ID, STATIONNAME as STATION_NAME, REGION, ELEVATIONINFEET as ELEVATION,
+33         LATITUDE, LONGITUDE, max(MaxSWEinches) as TOTAL_MAX_SWE
+34         from tmp1.snowstationsdata
+35         where YEAR > 1962
+36         group by YEAR;
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.RECENT created, with 8 rows and 7 columns.
+37         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+38         title10 "Station Data for the Past 50 Years";
+39         proc print data = recent noobs;
+40         run;
+
+NOTE: There were 8 observations read from the data set WORK.RECENT.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

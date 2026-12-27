@@ -1,0 +1,66 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          /* sample rows with the columns the script reads, standing in for the sas7bdat on the author's desktop */
+3          libname tmp1 "%sysfunc(pathname(work))";
+NOTE: Libref TMP1 refers to the same physical library as WORK.
+NOTE: Libref TMP1 was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_980523ac69204c0fb250dad609d0e088/work/75a10091-0d89-4809-8df4-e4eca069e63b
+4          data tmp1.snowstationsdata;
+5            length STATIONID $8 STATIONNAME $30 REGION $20;
+6            input STATIONID $ STATIONNAME & $30. REGION & $20. YEAR YEARRECORDBEGAN YEARRECORDENDS ELEVATIONINFEET LATITUDE LONGITUDE MaxSWEinches;
+7            datalines;
+18         ;
+19         run;
+
+NOTE: The data set TMP1.SNOWSTATIONSDATA has 10 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+20
+21         proc sql;
+22         create table ayears as
+23         select distinct YEAR, count(distinct STATIONNAME) as Stations
+24         from tmp1.snowstationsdata
+25         group by YEAR;
+NOTE: Table WORK.AYEARS created, with 9 rows and 2 columns.
+26         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+27         title6 "Number Stations With Measurements Sorted by Year";
+28         proc print data = ayears noobs;
+29         run;
+
+NOTE: There were 9 observations read from the data set WORK.AYEARS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+30         proc sql;
+31         create table maxSWE as
+32         select distinct STATIONNAME, max(MaxSWEinches) as Max_SWE
+33         from tmp1.snowstationsdata
+34         group by STATIONNAME;
+NOTE: Table WORK.MAXSWE created, with 4 rows and 2 columns.
+35         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+36         title7 "The Highest SWE in Inches per Station";
+37         proc print data = maxSWE noobs;
+38         run;
+
+NOTE: There were 4 observations read from the data set WORK.MAXSWE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

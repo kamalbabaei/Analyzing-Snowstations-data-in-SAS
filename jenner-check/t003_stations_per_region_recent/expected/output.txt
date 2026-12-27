@@ -1,0 +1,39 @@
+                                                   The Jenner System               06:15 Sunday, December 27, 2026     1
+
+
+
+
+
+
+
+                                             Number of Stations per Region
+
+                                                              Stations_
+                                                  REGION     Per_Region
+
+                                                 Central          2
+                                                 Northern         1
+                                                 Southern         1
+
+                                                   The Jenner System               06:15 Sunday, December 27, 2026     2
+
+
+
+
+
+
+
+                                             Number of Stations per Region
+                                           Station Data for the Past 50 Years
+
+             STATION_ID    STATION_NAME     REGION     ELEVATION    LATITUDE    LONGITUDE    TOTAL_MAX_SWE
+
+                S003       CAYUSE FLAT     Central        6700        39.1        -120.5          28.4
+                S002       BLUE LAKES      Central        8000        38.6        -119.9          52.7
+                S001       ADIN MOUTAIN    Northern       6190        41.2        -120.8          15.1
+                S004       MT ROSE         Southern       8900        39.3        -119.9          44.0
+                S001       ADIN MOUTAIN    Northern       6190        41.2        -120.8          36.9
+                S003       CAYUSE FLAT     Central        6700        39.1        -120.5          36.9
+                S004       MT ROSE         Southern       8900        39.3        -119.9          38.5
+                S002       BLUE LAKES      Central        8000        38.6        -119.9          33.0
+

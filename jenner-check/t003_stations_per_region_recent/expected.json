@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-27T06:15:14.687726Z",
+  "_captured_run_id": "r_c18e321e702445c686347fb6dbf1e00d",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Table WORK.RSTATIONS created, with 3 rows and 2 columns.",
+    "NOTE: There were 3 observations read from the data set WORK.RSTATIONS.",
+    "NOTE: Table WORK.RECENT created, with 8 rows and 7 columns.",
+    "NOTE: There were 8 observations read from the data set WORK.RECENT."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
